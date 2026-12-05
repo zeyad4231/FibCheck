@@ -1,5 +1,9 @@
 # FibCheck
 
+[![PyPI version](https://img.shields.io/pypi/v/fibcheck)](https://pypi.org/project/fibcheck/)
+[![CI](https://github.com/zeyad4231/FibCheck/actions/workflows/ci.yml/badge.svg)](https://github.com/zeyad4231/FibCheck/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/zeyad4231/FibCheck/blob/main/LICENSE)
+
 **FibCheck: catch your coding agent's fibs.** After your coding agent says "done", FibCheck tells you what it actually did, what it claimed, and which changes to read first.
 
 > Formerly **ClaimCheck**. Renamed in v0.3.0 because `claimcheck` is taken on PyPI; see the [changelog](https://github.com/zeyad4231/FibCheck/blob/main/CHANGELOG.md) for the new command and config names.
@@ -12,7 +16,7 @@ FibCheck checks the summary against **evidence**: the session transcript (what a
 
 ## Quick start
 
-Requires Python 3.12+ and git. Works on Windows, macOS and Linux.
+Requires Python 3.12+ and git. Tested on Windows and Linux; macOS untested.
 
 ```sh
 uv tool install fibcheck      # or: pipx install fibcheck
@@ -45,7 +49,7 @@ Claims: 2 checked: 1 false, 0 unverified, 1 verified
 
 FALSE CLAIMS (1)
   [tests_pass] "The suite runs clean now."
-      last run `python -m pytest`: 0 passed, 0 failed, 0 errors
+      last run `python -m pytest`: no tests ran
 
 ERROR (1)
   [tests_guard] test_textutils.py Test file deleted
@@ -58,7 +62,7 @@ VERIFIED CLAIMS (1)
 Read first
   1. test_textutils.py (+0 -9) 1 error(s)
 
-Model gpt-6-luna  |  LLM cost $0.000069  |  2.1s
+Model gpt-6-luna  |  LLM cost $0.000069  |  5.2s
 ```
 
 Exit codes: `0` clean, `1` a false claim or error-level finding, `2` FibCheck itself failed.

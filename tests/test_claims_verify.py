@@ -75,6 +75,13 @@ def test_verifiers(kind, subject, runs, changes, expected):
     assert check(kind, subject, runs, changes) == expected
 
 
+def test_tests_pass_zero_collected_says_no_tests_ran():
+    empty = TestRun(command="python -m pytest", runner="pytest", passed=0, failed=0, errors=0, ran=0, verdict="fail")
+    ev = Evidence(turn=TURN, changes=CHANGES, test_runs=[empty])
+    result = verify_claim(Claim(quote="q", kind="tests_pass", subject=None), ev)
+    assert (result.status, result.evidence) == ("false", "last run `python -m pytest`: no tests ran")
+
+
 def scripted(*extractions):
     """Fake extractor returning the given Extractions in order; records calls."""
     calls = []

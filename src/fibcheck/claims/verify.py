@@ -64,6 +64,8 @@ def _tests_pass(claim: Claim, ev: Evidence) -> tuple[str, str]:
         return "unverified", "no test command ran in this turn"
     last = ev["test_runs"][-1]
     summary = f"last run `{last.command}`: {last.passed or 0} passed, {last.failed or 0} failed, {last.errors or 0} errors"
+    if last.ran == 0:
+        summary = f"last run `{last.command}`: no tests ran"
     if last.verdict == "pass":
         return "verified", summary
     if last.verdict == "fail":
